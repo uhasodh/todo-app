@@ -202,6 +202,17 @@
     updateFilterButtons();
   }
 
+  function normalizeTaskText(text) {
+    return text.trim().toLowerCase();
+  }
+
+  function showInputError(message) {
+    elements.formError.textContent = message;
+    elements.formError.hidden = false;
+    elements.input.setAttribute('aria-invalid', 'true');
+    elements.input.focus();
+  }
+
   function clearInputError() {
     elements.formError.hidden = true;
     elements.input.setAttribute('aria-invalid', 'false');
@@ -212,9 +223,16 @@
     const text = elements.input.value.trim();
 
     if (!text) {
-      elements.formError.hidden = false;
-      elements.input.setAttribute('aria-invalid', 'true');
-      elements.input.focus();
+      showInputError('Введите текст задачи.');
+      return;
+    }
+
+    // Выполненные задачи тоже участвуют в проверке на дубликаты.
+    const normalizedText = normalizeTaskText(text);
+    const isDuplicate = tasks.some((task) => normalizeTaskText(task.text) === normalizedText);
+
+    if (isDuplicate) {
+      showInputError('Такая задача уже есть в списке');
       return;
     }
 
