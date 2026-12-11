@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Простой и удобный список задач с сохранением в браузере">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-card">
+    <header class="app-header">
+      <div class="app-header__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12.5L9.2 17L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Список задач</h1>
+        <p>Соберите планы на день в одном месте</p>
+      </div>
+    </header>
+
+    <!-- Enter отправляет форму так же, как кнопка «Добавить». -->
+    <form id="task-form" class="task-form">
+      <div class="task-form__field">
+        <label class="visually-hidden" for="task-input">Новая задача</label>
+        <input
+          id="task-input"
+          class="task-form__input"
+          type="text"
+          placeholder="Что нужно сделать?"
+          maxlength="200"
+          autocomplete="off"
+          aria-describedby="form-error"
+          aria-invalid="false"
+          required
+        >
+      </div>
+      <button class="button button--primary" type="submit">Добавить</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert" hidden>Введите текст задачи.</p>
+
+    <div class="filters" role="group" aria-label="Фильтр задач">
+      <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Активные</button>
+      <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+    </div>
+
+    <ul id="task-list" class="task-list" aria-label="Список задач"></ul>
+
+    <section id="empty-state" class="empty-state" aria-live="polite">
+      <div class="empty-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12.5L9.2 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="empty-title">Пока задач нет</h2>
+      <p id="empty-description">Добавьте первую задачу — она сохранится в этом браузере.</p>
+    </section>
+
+    <footer class="app-footer">
+      <p id="task-counter" class="task-counter" aria-live="polite"></p>
+      <button id="clear-completed" class="button button--secondary" type="button" disabled>Очистить выполненные</button>
+    </footer>
+
+    <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+  </main>
+</body>
+</html>
